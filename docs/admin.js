@@ -181,6 +181,7 @@ submit("login",async ()=>{
   const key = $("key").value.trim();
   const state = await request("/admin",{token:key});
   token = key;
+  $("bookingsFeedback").textContent = "";
   $("key").value = "";
   const active = state.manual?.until > Date.now() ? state.manual : null;
   $("mode").value = active?.mode || "auto";
@@ -193,6 +194,26 @@ submit("login",async ()=>{
   $("notice").textContent = demo ? "Démonstration locale · modifications limitées à ce navigateur." : "";
   update(state);
 });
+$("refreshBookings").onclick = async () => {
+  const button = $("refreshBookings");
+  const feedback = $("bookingsFeedback");
+  const sessionToken = token;
+  const previousSync = $("sync").textContent;
+  button.disabled = true;
+  feedback.textContent = "Actualisation en cours…";
+  try {
+    const state = await request("/admin",{token:sessionToken});
+    if (token !== sessionToken) return;
+    update(state);
+    feedback.textContent = !state.sync ? "Aucune synchronisation Bookings reçue." :
+      $("sync").textContent === previousSync ? "Liste actualisée. Aucune nouvelle synchronisation Bookings." :
+      "Liste actualisée avec la dernière synchronisation Bookings.";
+  } catch (error) {
+    if (token === sessionToken) feedback.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
 submit("manual",async ()=>{
   const mode = $("mode").value;
   const courseDetails = mode === "class" ?

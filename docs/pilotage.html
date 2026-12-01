@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pilotage · Disponibilité</title><link rel="stylesheet" href="style.css?v=heures-sur-une-ligne"><script type="module" src="admin.js?v=message-320"></script></head>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pilotage · Disponibilité</title><link rel="stylesheet" href="style.css?v=heures-sur-une-ligne"><script type="module" src="admin.js?v=actualiser-bookings"></script></head>
 <body class="pilotage"><main class="admin">
 <p class="eyebrow">Aide numérique · Local W</p><h1>Ma disponibilité</h1>
 <section class="ipad-preview" aria-labelledby="ipad-preview-title">
@@ -15,7 +15,7 @@
 <form id="login"><label>Clé de pilotage <input id="key" type="password" required autocomplete="current-password"></label><button>Se connecter</button></form>
 <p id="notice" role="status"></p>
 <div id="controls" hidden>
-<section id="liveStatus" data-mode="unknown"><h2>Statut en direct</h2><p id="current"></p><p id="sync"></p><ul id="bookings" aria-label="Prochains rendez-vous" hidden></ul>
+<section id="liveStatus" data-mode="unknown"><h2>Statut en direct</h2><p id="current"></p><p id="sync"></p><button type="button" class="secondary" id="refreshBookings">Actualiser les rendez-vous</button><p id="bookingsFeedback" role="status"></p><ul id="bookings" aria-label="Prochains rendez-vous" hidden></ul>
 <form id="manual"><label>Statut <select id="mode"><option value="auto">Automatique</option><option value="available">Disponible</option><option value="class">En cours</option><option value="meeting">En rendez-vous</option><option value="away">Indisponible</option><option value="reunion">En réunion</option><option value="support">En dépannage dans un autre local</option><option value="timetable">Au local Horaires</option></select></label>
 <div id="classDetails" hidden style="display: grid; gap: 12px">
   <label>Nom du cours (facultatif) <input id="course" maxlength="60" placeholder="Ex. : Sciences"></label>
